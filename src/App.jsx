@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Activity, Zap, Calendar, Check, Globe, Send, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, Activity, Zap, Calendar, Check, Globe, Mail, Phone, MapPin, X } from 'lucide-react';
 import { LanguageProvider, useLanguage } from './LanguageContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -143,23 +143,20 @@ function Navbar() {
           {t.nav.brand}
         </a>
         <div className="hidden md:flex items-center gap-6">
-          <a href="#features" className="link-lift text-sm font-medium">
-            {t.nav.features}
+          <a href="#results" className="link-lift text-sm font-medium">
+            Results
           </a>
           <a href="#services" className="link-lift text-sm font-medium">
             {t.nav.services}
           </a>
-          <a href="#philosophy" className="link-lift text-sm font-medium">
-            {t.nav.philosophy}
-          </a>
-          <a href="#protocol" className="link-lift text-sm font-medium">
-            {t.nav.protocol}
+          <a href="#process" className="link-lift text-sm font-medium">
+            Process
           </a>
           <a href="#pricing" className="link-lift text-sm font-medium">
             {t.nav.pricing}
           </a>
-          <a href="#blog" className="link-lift text-sm font-medium">
-            {t.nav.blog}
+          <a href="#faq" className="link-lift text-sm font-medium">
+            FAQ
           </a>
           <a href="#contact" className="link-lift text-sm font-medium">
             {t.nav.contact}
@@ -237,6 +234,84 @@ function Hero() {
           {t.hero.cta}
           <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </a>
+      </div>
+    </section>
+  );
+}
+
+// STATS SECTION
+function Stats() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.stat-item',
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-16 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      {/* Main Stats Cards */}
+      <div className="grid md:grid-cols-4 gap-6 mb-12">
+        {t.stats.items.map((item, index) => (
+          <div
+            key={index}
+            className="stat-item bg-background rounded-2xl p-6 border border-primary/10 text-center"
+          >
+            <div className="text-4xl font-heading font-bold text-accent mb-2">
+              {item.value}
+            </div>
+            <div className="text-dark/70 text-sm">{item.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Detailed Metrics Grid */}
+      <div className="grid md:grid-cols-4 gap-6">
+        <div className="stat-item bg-white rounded-2xl p-6 border border-primary/10">
+          <div className="text-3xl font-heading font-bold text-primary mb-1">
+            {t.stats.metrics.analyzed}
+          </div>
+          <div className="text-dark/60 text-sm">{t.stats.metrics.analyzedLabel}</div>
+        </div>
+        <div className="stat-item bg-white rounded-2xl p-6 border border-primary/10">
+          <div className="text-3xl font-heading font-bold text-primary mb-1">
+            {t.stats.metrics.models}
+          </div>
+          <div className="text-dark/60 text-sm">{t.stats.metrics.modelsLabel}</div>
+        </div>
+        <div className="stat-item bg-white rounded-2xl p-6 border border-primary/10">
+          <div className="text-3xl font-heading font-bold text-primary mb-1">
+            {t.stats.metrics.increase}
+          </div>
+          <div className="text-dark/60 text-sm">{t.stats.metrics.increaseLabel}</div>
+        </div>
+        <div className="stat-item bg-white rounded-2xl p-6 border border-primary/10">
+          <div className="text-3xl font-heading font-bold text-primary mb-1">
+            {t.stats.metrics.timeframe}
+          </div>
+          <div className="text-dark/60 text-sm">{t.stats.metrics.timeframeLabel}</div>
+        </div>
       </div>
     </section>
   );
@@ -505,6 +580,96 @@ function Features() {
   );
 }
 
+// REAL RESULTS SECTION
+function RealResults() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.result-card',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="results"
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+        {t.realResults.title}
+      </h2>
+      <p className="text-dark/70 text-xl text-center mb-4 max-w-3xl mx-auto">
+        {t.realResults.subtitle}
+      </p>
+      <p className="text-dark/60 text-center mb-16 max-w-2xl mx-auto">
+        {t.realResults.description}
+      </p>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        {t.realResults.cases.map((caseStudy, index) => (
+          <div
+            key={index}
+            className="result-card bg-background rounded-[2rem] p-8 border border-primary/10 hover:border-primary/30 transition-all duration-300"
+          >
+            {/* Industry Badge */}
+            <div className="text-accent text-sm font-mono mb-4">
+              {caseStudy.industry}
+            </div>
+
+            {/* Company Name */}
+            <h3 className="font-heading font-bold text-2xl mb-3 text-primary">
+              {caseStudy.companyName}
+            </h3>
+
+            {/* AI Engine & Question */}
+            <div className="bg-dark text-white rounded-xl p-4 mb-4">
+              <div className="text-accent text-xs mb-2">{caseStudy.aiEngine} · AI Answer</div>
+              <div className="text-sm mb-3 text-white/70">{caseStudy.question}</div>
+              <div className="text-sm">● <span className="text-white">{caseStudy.answer}</span></div>
+            </div>
+
+            {/* Metrics */}
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              {caseStudy.metrics.map((metric, i) => (
+                <div key={i} className="bg-white rounded-lg p-3 border border-primary/10">
+                  <div className="text-2xl font-heading font-bold text-accent mb-1">
+                    {metric.value}
+                  </div>
+                  <div className="text-xs text-dark/60">{metric.label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Timeframe & Testimonial */}
+            <div className="border-t border-primary/10 pt-4">
+              <div className="text-accent text-sm font-mono mb-3">{caseStudy.timeframe}</div>
+              <p className="text-dark/70 italic text-sm">"{caseStudy.testimonial}"</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // SERVICES SECTION
 function Services() {
   const sectionRef = useRef(null);
@@ -555,6 +720,81 @@ function Services() {
             </h3>
             <p className="text-dark/70 leading-relaxed">
               {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// COMPARISON SECTION (SEO vs GEO vs AEO)
+function Comparison() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.comparison-card',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+        {t.comparison.title}
+      </h2>
+      <p className="text-dark/70 text-xl text-center mb-16 max-w-3xl mx-auto">
+        {t.comparison.subtitle}
+      </p>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        {t.comparison.methods.map((method, index) => (
+          <div
+            key={index}
+            className="comparison-card bg-background rounded-[2rem] p-8 border border-primary/10 hover:border-accent/30 transition-all duration-300"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6">
+              {method.icon === 'search' && (
+                <svg className="w-8 h-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              )}
+              {method.icon === 'sparkles' && (
+                <svg className="w-8 h-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              )}
+              {method.icon === 'bot' && (
+                <svg className="w-8 h-8 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+            </div>
+            <h3 className="font-heading font-bold text-2xl mb-4 text-primary">
+              {method.name}
+            </h3>
+            <p className="text-dark/70 leading-relaxed">
+              {method.description}
             </p>
           </div>
         ))}
@@ -631,6 +871,286 @@ function Philosophy() {
           ))}
         </p>
       </div>
+    </section>
+  );
+}
+
+// PROCESS STEPS SECTION (5-Step AI Authority)
+function ProcessSteps() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.process-card',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="process"
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <div className="text-center mb-16">
+        <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4">
+          {t.processSteps.title}
+        </h2>
+        <p className="text-dark/70 text-xl mb-3 max-w-3xl mx-auto">
+          {t.processSteps.subtitle}
+        </p>
+        <p className="text-dark/60 max-w-2xl mx-auto">
+          {t.processSteps.description}
+        </p>
+      </div>
+
+      <div className="space-y-8">
+        {t.processSteps.steps.map((step, index) => (
+          <div
+            key={index}
+            className="process-card bg-background rounded-[2rem] p-8 md:p-12 border border-primary/10 hover:border-primary/30 transition-all duration-300"
+          >
+            <div className="grid md:grid-cols-3 gap-8 items-start">
+              {/* Step Number */}
+              <div>
+                <div className="font-mono text-accent text-sm mb-4">STEP {step.number}</div>
+                <h3 className="font-heading font-bold text-3xl mb-4 text-primary">
+                  {step.title}
+                </h3>
+                <p className="text-dark/70 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+
+              {/* Features List */}
+              <div className="md:col-span-2">
+                <div className="grid md:grid-cols-2 gap-4">
+                  {step.features.map((feature, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-3 bg-white rounded-xl p-4 border border-primary/10"
+                    >
+                      <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                      <span className="text-dark/80">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// IMPACT METRICS SECTION
+function Impact() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.impact-card',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+        {t.impact.title}
+      </h2>
+      <p className="text-dark/70 text-xl text-center mb-4 max-w-3xl mx-auto">
+        {t.impact.subtitle}
+      </p>
+      <p className="text-dark/60 text-center mb-16 max-w-2xl mx-auto">
+        {t.impact.description}
+      </p>
+
+      <div className="grid md:grid-cols-2 gap-8">
+        {t.impact.metrics.map((metric, index) => (
+          <div
+            key={index}
+            className="impact-card bg-background rounded-[2rem] p-8 border border-primary/10"
+          >
+            {metric.range && (
+              <div className="text-5xl font-heading font-bold text-accent mb-4">
+                {metric.range}
+              </div>
+            )}
+            <h3 className="font-heading font-bold text-2xl mb-3 text-primary">
+              {metric.title}
+            </h3>
+            <p className="text-dark/70 leading-relaxed">
+              {metric.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// WHY NOW SECTION
+function WhyNow() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.reason-card',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+        {t.whyNow.title}
+      </h2>
+      <p className="text-dark/70 text-xl text-center mb-4 max-w-3xl mx-auto">
+        {t.whyNow.subtitle}
+      </p>
+      <p className="text-dark/60 text-center mb-12 max-w-2xl mx-auto">
+        {t.whyNow.description}
+      </p>
+
+      <div className="grid md:grid-cols-2 gap-6 mb-12">
+        {t.whyNow.reasons.map((reason, index) => (
+          <div
+            key={index}
+            className="reason-card bg-background rounded-[2rem] p-8 border border-primary/10 hover:border-accent/30 transition-all duration-300"
+          >
+            <h3 className="font-heading font-bold text-xl mb-3 text-primary">
+              {reason.title}
+            </h3>
+            <p className="text-dark/70 leading-relaxed">
+              {reason.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="text-center">
+        <a
+          href="#contact"
+          className="btn-magnetic bg-accent hover:bg-accent/90 text-white px-10 py-4 rounded-full font-heading font-semibold text-lg inline-flex items-center gap-3 group"
+        >
+          {t.whyNow.cta}
+          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+// WHO IS THIS FOR SECTION
+function WhoIsThisFor() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.criteria-item',
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="py-16 px-8 md:px-16 max-w-5xl mx-auto"
+    >
+      <h3 className="font-heading font-bold text-3xl mb-4 text-center text-primary">
+        {t.whoIsThisFor.title}
+      </h3>
+      <p className="text-dark/70 text-center mb-8">
+        {t.whoIsThisFor.description}
+      </p>
+
+      <div className="space-y-4 mb-8">
+        {t.whoIsThisFor.criteria.map((criterion, index) => (
+          <div
+            key={index}
+            className="criteria-item flex items-start gap-4 bg-background rounded-2xl p-6 border border-primary/10"
+          >
+            <Check className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
+            <span className="text-dark/80 text-lg">{criterion}</span>
+          </div>
+        ))}
+      </div>
+
+      <p className="text-center text-dark/70 font-medium">
+        {t.whoIsThisFor.cta}
+      </p>
     </section>
   );
 }
@@ -820,16 +1340,113 @@ function Pricing() {
   const sectionRef = useRef(null);
   const { t } = useLanguage();
 
+  return (
+    <section
+      id="pricing"
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+    >
+      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+        {t.pricing.title}
+      </h2>
+      <p className="text-dark/70 text-xl text-center mb-3 max-w-3xl mx-auto">
+        {t.pricing.subtitle}
+      </p>
+      <p className="text-dark/60 text-center mb-16 max-w-2xl mx-auto">
+        {t.pricing.description}
+      </p>
+      <div className="grid md:grid-cols-3 gap-8 mb-8">
+        {t.pricing.plans.map((plan, index) => (
+          <div
+            key={index}
+            className={`group pricing-card rounded-[2rem] p-8 border transition-all duration-500 ease-out relative cursor-pointer
+              ${plan.featured
+                ? 'bg-primary text-white border-accent shadow-2xl shadow-accent/20 scale-[1.02] hover:shadow-accent/40'
+                : 'bg-background border-primary/10 hover:bg-gradient-to-br hover:from-background hover:to-primary/5 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10'
+              }
+              hover:scale-105 hover:-translate-y-2`}
+          >
+            {/* Badge */}
+            {plan.badge && (
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                <span className="px-4 py-1 rounded-full bg-accent text-white text-xs font-heading font-semibold">
+                  {plan.badge}
+                </span>
+              </div>
+            )}
+
+            <h3 className={`font-heading font-bold text-2xl mb-2 transition-colors duration-300 ${
+              plan.featured ? 'text-white' : 'text-primary group-hover:text-accent'
+            }`}>
+              {plan.name}
+            </h3>
+            <p className={`text-sm mb-6 transition-colors duration-300 ${
+              plan.featured ? 'text-white/70' : 'text-dark/60 group-hover:text-dark/80'
+            }`}>
+              {plan.description}
+            </p>
+            <div className="mb-8">
+              <span className={`text-4xl font-bold transition-colors duration-300 ${
+                plan.featured ? 'text-white' : 'text-primary group-hover:text-accent'
+              }`}>{plan.price}</span>
+              <span className={`transition-colors duration-300 ${
+                plan.featured ? 'text-white/70' : 'text-dark/70 group-hover:text-dark/90'
+              }`}>
+                {plan.period}
+              </span>
+            </div>
+            <ul className="space-y-3 mb-8">
+              {plan.features.map((feature, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <Check
+                    className={`w-5 h-5 mt-0.5 flex-shrink-0 ${
+                      plan.featured ? 'text-accent' : 'text-primary'
+                    }`}
+                  />
+                  <span className={`text-sm ${plan.featured ? 'text-white/90' : 'text-dark/80'}`}>
+                    {feature}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#contact"
+              className={`w-full py-4 rounded-full font-heading font-semibold btn-magnetic text-center block transition-all duration-300 ${
+                plan.featured
+                  ? 'bg-accent text-white hover:bg-white hover:text-accent hover:shadow-lg'
+                  : 'bg-primary text-white hover:bg-accent hover:shadow-lg hover:scale-105'
+              }`}
+            >
+              {plan.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Note */}
+      <p className="text-center text-dark/60 text-sm max-w-2xl mx-auto">
+        {t.pricing.note}
+      </p>
+    </section>
+  );
+}
+
+// FAQ SECTION
+function FAQ() {
+  const sectionRef = useRef(null);
+  const { t } = useLanguage();
+  const [openIndex, setOpenIndex] = useState(null);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.pricing-card',
-        { y: 60, opacity: 0 },
+        '.faq-item',
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 1,
-          stagger: 0.15,
+          stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -844,62 +1461,55 @@ function Pricing() {
 
   return (
     <section
-      id="pricing"
+      id="faq"
       ref={sectionRef}
-      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+      className="py-24 px-8 md:px-16 max-w-4xl mx-auto"
     >
       <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
-        {t.pricing.title}
+        {t.faq.title}
       </h2>
-      <p className="text-dark/70 text-xl text-center mb-16 max-w-2xl mx-auto">
-        {t.pricing.subtitle}
+      <p className="text-dark/70 text-xl text-center mb-16">
+        {t.faq.subtitle}
       </p>
-      <div className="grid md:grid-cols-3 gap-8">
-        {t.pricing.plans.map((plan, index) => (
+
+      <div className="space-y-4">
+        {t.faq.items.map((item, index) => (
           <div
             key={index}
-            className={`pricing-card bg-background rounded-[2rem] p-8 border transition-all duration-300 ${
-              plan.featured
-                ? 'bg-primary text-white border-primary ring-4 ring-accent/20 scale-105'
-                : 'border-primary/10 hover:border-primary/30'
-            }`}
+            className="faq-item bg-background rounded-2xl border border-primary/10 overflow-hidden"
           >
-            <h3 className="font-heading font-bold text-2xl mb-2">
-              {plan.name}
-            </h3>
-            <p className={`text-sm mb-6 ${plan.featured ? 'text-white/70' : 'text-dark/60'}`}>
-              {plan.description}
-            </p>
-            <div className="mb-8">
-              <span className="text-4xl font-bold">{plan.price}</span>
-              <span className={plan.featured ? 'text-white/70' : 'text-dark/70'}>
-                {plan.period}
-              </span>
-            </div>
-            <ul className="space-y-4 mb-8">
-              {plan.features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <Check
-                    className={`w-5 h-5 mt-0.5 flex-shrink-0 ${
-                      plan.featured ? 'text-accent' : 'text-primary'
-                    }`}
-                  />
-                  <span className={plan.featured ? 'text-white/90' : 'text-dark/80'}>
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#contact"
-              className={`w-full py-4 rounded-full font-heading font-semibold btn-magnetic text-center block ${
-                plan.featured
-                  ? 'bg-accent text-white'
-                  : 'bg-primary text-white'
-              }`}
+            <button
+              onClick={() => setOpenIndex(openIndex === index ? null : index)}
+              className="w-full px-8 py-6 text-left flex items-center justify-between gap-4 hover:bg-primary/5 transition-colors"
             >
-              {t.pricing.cta}
-            </a>
+              <span className="font-heading font-semibold text-lg text-primary">
+                {item.question}
+              </span>
+              <div
+                className={`flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center transition-transform ${
+                  openIndex === index ? 'rotate-180' : ''
+                }`}
+              >
+                <svg
+                  className="w-4 h-4 text-accent"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </div>
+            </button>
+            {openIndex === index && (
+              <div className="px-8 pb-6 text-dark/70 leading-relaxed">
+                {item.answer}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -907,10 +1517,268 @@ function Pricing() {
   );
 }
 
+// FREE ANALYSIS SECTION
+function FreeAnalysis() {
+  const sectionRef = useRef(null);
+  const { t, language } = useLanguage();
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    website: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.analysis-form',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      // Send form data to FormSubmit.co (free form submission service)
+      const response = await fetch('https://formsubmit.co/ajax/bulent@referapartners.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          website: formData.website,
+          _subject: `New Free Analysis Request from ${formData.fullName}`,
+          _template: 'table',
+          _captcha: 'false',
+        })
+      });
+
+      if (response.ok) {
+        setSubmitStatus('success');
+        setFormData({ fullName: '', email: '', website: '' });
+
+        // Show success message
+        setTimeout(() => setSubmitStatus(null), 5000);
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  return (
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="py-24 px-8 md:px-16 max-w-3xl mx-auto"
+    >
+      <div className="analysis-form bg-gradient-to-br from-primary to-dark rounded-[3rem] p-12 md:p-16 text-white">
+        <h2 className="font-heading font-bold text-4xl md:text-5xl mb-4 text-center">
+          {t.freeAnalysis.title}
+        </h2>
+        <p className="text-white/80 text-center mb-12">
+          {t.freeAnalysis.subtitle}
+        </p>
+
+        {/* Success Message */}
+        {submitStatus === 'success' && (
+          <div className="mb-6 p-4 rounded-2xl bg-green-500/20 border border-green-500/30 text-center">
+            <p className="text-white font-semibold">
+              {language === 'en'
+                ? '✓ Thank you! We will send your analysis report within 48 hours.'
+                : '✓ Teşekkürler! 48 saat içinde analiz raporunuzu göndereceğiz.'}
+            </p>
+          </div>
+        )}
+
+        {/* Error Message */}
+        {submitStatus === 'error' && (
+          <div className="mb-6 p-4 rounded-2xl bg-red-500/20 border border-red-500/30 text-center">
+            <p className="text-white font-semibold">
+              {language === 'en'
+                ? '✗ Something went wrong. Please try again or contact us directly.'
+                : '✗ Bir hata oluştu. Lütfen tekrar deneyin veya doğrudan bizimle iletişime geçin.'}
+            </p>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <input
+              type="text"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              required
+              placeholder={t.freeAnalysis.form.fullNamePlaceholder}
+              className="w-full px-6 py-4 rounded-2xl border border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+            />
+          </div>
+
+          <div>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              placeholder={t.freeAnalysis.form.emailPlaceholder}
+              className="w-full px-6 py-4 rounded-2xl border border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+            />
+          </div>
+
+          <div>
+            <input
+              type="url"
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              required
+              placeholder={t.freeAnalysis.form.websitePlaceholder}
+              className="w-full px-6 py-4 rounded-2xl border border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-accent text-white py-5 rounded-full font-heading font-semibold text-lg btn-magnetic flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
+          >
+            {isSubmitting ? t.freeAnalysis.form.sending : t.freeAnalysis.form.submit}
+            {!isSubmitting && <ArrowRight className="w-5 h-5" />}
+          </button>
+        </form>
+
+        <p className="text-white/60 text-sm text-center mt-6">
+          {t.freeAnalysis.privacy}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// BLOG MODAL COMPONENT
+function BlogModal({ post, onClose }) {
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    // Prevent body scroll when modal is open
+    document.body.style.overflow = 'hidden';
+
+    // Animate modal entrance
+    gsap.fromTo(
+      modalRef.current,
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }
+    );
+
+    // Close on escape key
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-dark/80 backdrop-blur-sm">
+      <div
+        ref={modalRef}
+        className="relative bg-white rounded-[2rem] max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+      >
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="sticky top-4 right-4 float-right z-10 w-12 h-12 rounded-full bg-dark/10 hover:bg-dark/20 flex items-center justify-center transition-colors"
+          aria-label="Close modal"
+        >
+          <X className="w-6 h-6 text-dark" />
+        </button>
+
+        {/* Hero Image */}
+        <div className="relative h-64 md:h-96 overflow-hidden rounded-t-[2rem]">
+          <img
+            src={post.image}
+            alt={post.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent" />
+          <div className="absolute bottom-8 left-8">
+            <span className="px-4 py-2 rounded-full bg-accent text-white text-xs font-heading font-semibold">
+              {post.category}
+            </span>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="p-8 md:p-12">
+          <div className="flex items-center gap-2 mb-4">
+            <Calendar className="w-4 h-4 text-dark/50" />
+            <span className="text-sm text-dark/60 font-mono">{post.date}</span>
+          </div>
+
+          <h1 className="font-heading font-bold text-3xl md:text-5xl mb-6 text-primary">
+            {post.title}
+          </h1>
+
+          <div
+            className="prose prose-lg max-w-none
+              prose-headings:font-heading prose-headings:font-bold prose-headings:text-primary
+              prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4
+              prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3
+              prose-p:text-dark/80 prose-p:leading-relaxed prose-p:mb-4
+              prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6
+              prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6
+              prose-li:text-dark/80 prose-li:mb-2
+              prose-strong:text-primary prose-strong:font-semibold"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // BLOG SECTION
 function Blog() {
   const sectionRef = useRef(null);
   const { t } = useLanguage();
+  const [selectedPost, setSelectedPost] = useState(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -935,58 +1803,66 @@ function Blog() {
   }, []);
 
   return (
-    <section
-      id="blog"
-      ref={sectionRef}
-      className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
-    >
-      <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
-        {t.blog.title}
-      </h2>
-      <p className="text-dark/70 text-xl text-center mb-16 max-w-3xl mx-auto">
-        {t.blog.subtitle}
-      </p>
-      <div className="grid md:grid-cols-3 gap-8">
-        {t.blog.posts.map((post, index) => (
-          <article
-            key={index}
-            className="blog-card group bg-background rounded-[2rem] overflow-hidden border border-primary/10 hover:border-primary/30 transition-all duration-300"
-          >
-            {/* Image */}
-            <div className="relative h-56 overflow-hidden">
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute top-4 left-4">
-                <span className="px-4 py-2 rounded-full bg-accent text-white text-xs font-heading font-semibold">
-                  {post.category}
-                </span>
+    <>
+      <section
+        id="blog"
+        ref={sectionRef}
+        className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
+      >
+        <h2 className="font-heading font-bold text-4xl md:text-6xl mb-4 text-center">
+          {t.blog.title}
+        </h2>
+        <p className="text-dark/70 text-xl text-center mb-16 max-w-3xl mx-auto">
+          {t.blog.subtitle}
+        </p>
+        <div className="grid md:grid-cols-3 gap-8">
+          {t.blog.posts.map((post, index) => (
+            <article
+              key={index}
+              className="blog-card group bg-background rounded-[2rem] overflow-hidden border border-primary/10 hover:border-primary/30 transition-all duration-300 cursor-pointer"
+              onClick={() => setSelectedPost(post)}
+            >
+              {/* Image */}
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="px-4 py-2 rounded-full bg-accent text-white text-xs font-heading font-semibold">
+                    {post.category}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Content */}
-            <div className="p-8">
-              <div className="flex items-center gap-2 mb-4">
-                <Calendar className="w-4 h-4 text-dark/50" />
-                <span className="text-sm text-dark/60 font-mono">{post.date}</span>
+              {/* Content */}
+              <div className="p-8">
+                <div className="flex items-center gap-2 mb-4">
+                  <Calendar className="w-4 h-4 text-dark/50" />
+                  <span className="text-sm text-dark/60 font-mono">{post.date}</span>
+                </div>
+                <h3 className="font-heading font-bold text-2xl mb-3 text-primary group-hover:text-accent transition-colors">
+                  {post.title}
+                </h3>
+                <p className="text-dark/70 mb-6 leading-relaxed">
+                  {post.excerpt}
+                </p>
+                <button className="flex items-center gap-2 text-accent font-heading font-semibold hover:gap-4 transition-all duration-300">
+                  {t.blog.readMore}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
-              <h3 className="font-heading font-bold text-2xl mb-3 text-primary group-hover:text-accent transition-colors">
-                {post.title}
-              </h3>
-              <p className="text-dark/70 mb-6 leading-relaxed">
-                {post.excerpt}
-              </p>
-              <button className="flex items-center gap-2 text-accent font-heading font-semibold hover:gap-4 transition-all duration-300">
-                {t.blog.readMore}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Modal */}
+      {selectedPost && (
+        <BlogModal post={selectedPost} onClose={() => setSelectedPost(null)} />
+      )}
+    </>
   );
 }
 
@@ -994,13 +1870,6 @@ function Blog() {
 function Contact() {
   const sectionRef = useRef(null);
   const { t } = useLanguage();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1024,30 +1893,9 @@ function Contact() {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    // Reset form
-    setFormData({ name: '', email: '', company: '', message: '' });
-    setIsSubmitting(false);
-
-    alert('Thank you! We will contact you soon.');
-  };
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   return (
     <section
-      id="contact"
+      id="info"
       ref={sectionRef}
       className="py-24 px-8 md:px-16 max-w-7xl mx-auto"
     >
@@ -1060,124 +1908,37 @@ function Contact() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-12">
-        {/* Contact Form */}
-        <div className="contact-item">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-dark mb-2">
-                {t.contact.form.name}
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                placeholder={t.contact.form.namePlaceholder}
-                className="w-full px-6 py-4 rounded-2xl border border-primary/20 bg-background focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-              />
+      <div className="max-w-4xl mx-auto">
+        {/* Contact Info Cards */}
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="contact-item bg-background rounded-[2rem] p-8 border border-primary/10 text-center">
+            <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+              <Mail className="w-8 h-8 text-accent" />
             </div>
+            <p className="text-dark/60 text-sm mb-2">Email</p>
+            <a href={`mailto:${t.contact.info.email}`} className="text-primary text-lg font-heading font-semibold hover:text-accent transition-colors">
+              {t.contact.info.email}
+            </a>
+          </div>
 
-            <div>
-              <label className="block text-sm font-medium text-dark mb-2">
-                {t.contact.form.email}
-              </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                placeholder={t.contact.form.emailPlaceholder}
-                className="w-full px-6 py-4 rounded-2xl border border-primary/20 bg-background focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-              />
+          <div className="contact-item bg-background rounded-[2rem] p-8 border border-primary/10 text-center">
+            <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+              <Phone className="w-8 h-8 text-accent" />
             </div>
+            <p className="text-dark/60 text-sm mb-2">Phone</p>
+            <a href={`tel:${t.contact.info.phone}`} className="text-primary text-lg font-heading font-semibold hover:text-accent transition-colors">
+              {t.contact.info.phone}
+            </a>
+          </div>
 
-            <div>
-              <label className="block text-sm font-medium text-dark mb-2">
-                {t.contact.form.company}
-              </label>
-              <input
-                type="text"
-                name="company"
-                value={formData.company}
-                onChange={handleChange}
-                placeholder={t.contact.form.companyPlaceholder}
-                className="w-full px-6 py-4 rounded-2xl border border-primary/20 bg-background focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-              />
+          <div className="contact-item bg-background rounded-[2rem] p-8 border border-primary/10 text-center">
+            <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+              <MapPin className="w-8 h-8 text-accent" />
             </div>
-
-            <div>
-              <label className="block text-sm font-medium text-dark mb-2">
-                {t.contact.form.message}
-              </label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows={5}
-                placeholder={t.contact.form.messagePlaceholder}
-                className="w-full px-6 py-4 rounded-2xl border border-primary/20 bg-background focus:outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-accent text-white py-4 rounded-full font-heading font-semibold text-lg btn-magnetic flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? t.contact.form.sending : t.contact.form.submit}
-              {!isSubmitting && <Send className="w-5 h-5" />}
-            </button>
-          </form>
-        </div>
-
-        {/* Contact Info */}
-        <div className="contact-item">
-          <div className="bg-primary text-white rounded-[2rem] p-12 h-full flex flex-col justify-center">
-            <h3 className="font-heading font-bold text-3xl mb-8">
-              {t.contact.info.title}
-            </h3>
-
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm mb-1">Email</p>
-                  <a href={`mailto:${t.contact.info.email}`} className="text-white text-lg link-lift hover:text-accent">
-                    {t.contact.info.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm mb-1">Phone</p>
-                  <a href={`tel:${t.contact.info.phone}`} className="text-white text-lg link-lift hover:text-accent">
-                    {t.contact.info.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm mb-1">Location</p>
-                  <p className="text-white text-lg">
-                    {t.contact.info.address}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p className="text-dark/60 text-sm mb-2">Location</p>
+            <p className="text-primary text-lg font-heading font-semibold">
+              {t.contact.info.address}
+            </p>
           </div>
         </div>
       </div>
@@ -1261,12 +2022,18 @@ function AppContent() {
       <div className="relative z-10">
         <Navbar />
         <Hero />
-        <Features />
+        <Stats />
+        <RealResults />
         <Services />
-        <Philosophy />
-        <Protocol />
+        <Comparison />
+        <ProcessSteps />
+        <Impact />
+        <WhyNow />
+        <WhoIsThisFor />
         <Pricing />
+        <FAQ />
         <Blog />
+        <FreeAnalysis />
         <Contact />
         <Footer />
       </div>
